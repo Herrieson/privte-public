@@ -1,0 +1,45 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+uv.lock
+.env
+.env.*
+!.env.example
+
+# Generated runs and downloaded controlled data.
+outputs/
+data/controlled/
+data/downloads/
+
+# Sensitive or identifying media and source modalities must never be committed.
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.xlsx
+*.xls
+heartRate.json
+heartRate.png
+questionnaire.json
+questionnaire_list.png
+usage.json
+
+# External model weights.
+code/models/mediapipe/*.task
+code/models/yolo/*.pt
+!code/models/mediapipe/.gitkeep
+!code/models/yolo/.gitkeep
+
+# Common credentials.
+*.pem
+*.key
+credentials.json
+secrets.json
+secrets.toml

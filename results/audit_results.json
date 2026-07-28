@@ -1,0 +1,47 @@
+{
+  "schema_version": "mdu_riskbench_public_audit_results.v1",
+  "component_review": {
+    "reviewed_windows": 240,
+    "double_reviewed_windows": 72,
+    "metrics": [
+      {
+        "component": "device_context",
+        "performance_metric": "precision",
+        "performance": 1.0,
+        "reviewer_agreement": 1.0
+      },
+      {
+        "component": "hand_device_interaction",
+        "performance_metric": "precision",
+        "performance": 0.92,
+        "reviewer_agreement": 0.98
+      },
+      {
+        "component": "repeated_operation",
+        "performance_metric": "precision",
+        "performance": 0.86,
+        "reviewer_agreement": 0.93
+      },
+      {
+        "component": "quality_limitation_detection",
+        "performance_metric": "recall",
+        "performance": 0.94,
+        "reviewer_agreement": 0.95
+      }
+    ]
+  },
+  "citation_integrity": {
+    "combined_setting_outputs_with_citations": 3400,
+    "combined_setting_outputs_total": 3400,
+    "resolved_citation_ids": 25640,
+    "citation_ids_total": 25640
+  },
+  "human_semantic_grounding_review": {
+    "reviewed_outputs": 400,
+    "evidence_supported_outputs": 400,
+    "semantic_support_rate": 1.0,
+    "overreach_outputs": 0,
+    "overreach_rate": 0.0
+  },
+  "scope_note": "The semantic review is a label-blind sample of 100 combined-setting outputs from each of four LLMs."
+}

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "PriVTE: Privacy-Preserving Video-to-Text Evidence Encoding for Youth Digital Use Risk Screening"
+message: "If you use PriVTE, MDU-RiskText, or MDU-RiskBench, please cite the paper."
+type: software
+authors:
+  - name: "Anonymous Authors"
+version: 0.1.0
+date-released: 2026-07-28
+license: MIT
+repository-code: "https://example.com/privte-code"
+abstract: >-
+  PriVTE converts sensitive youth device-use video into structured,
+  privacy-filtered textual evidence for text-only ordinal risk screening.
+

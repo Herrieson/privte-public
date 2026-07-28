@@ -1,0 +1,4 @@
+setting,models,participants_per_model,accuracy,macro_f1,ordinal_mae,qwk,within_one,severe_error,elevated_recall,abstention,coverage
+video_only,4,850,0.2294,0.1254,0.9588,0.0117,0.7976,0.2024,0.0,0.1485,0.8515
+non_video_only,4,850,0.4879,0.3355,0.5674,0.3438,0.9415,0.0585,0.6589,0.0065,0.9935
+all_privacy_filtered_text,4,850,0.513,0.3392,0.5241,0.3521,0.9598,0.0402,0.4466,0.0062,0.9938

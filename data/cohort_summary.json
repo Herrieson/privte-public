@@ -1,0 +1,31 @@
+{
+  "schema_version": "mdu_riskbench_public_cohort_summary.v1",
+  "cohort_name": "MDU-RiskBench final 850",
+  "participant_count": 850,
+  "selected_video_count": 9831,
+  "split_counts": {
+    "train": 593,
+    "validation": 131,
+    "test": 126
+  },
+  "label_counts": {
+    "no_observed_risk": 226,
+    "mild_risk": 432,
+    "moderate_risk": 172,
+    "high_risk": 20
+  },
+  "selection_protocol": {
+    "maximum_selected_videos_per_participant": 12,
+    "selection_over_source_order": "uniform when more than 12 videos are available",
+    "all_selected_files_must_pass": true,
+    "replacement_after_selected_file_failure": false,
+    "minimum_video_stream_duration_seconds": 4.0,
+    "required_checks": [
+      "nonempty file",
+      "ffprobe parse succeeds",
+      "video stream exists",
+      "video-stream duration is known"
+    ]
+  },
+  "release_note": "This aggregate file contains no participant identifiers, paths, media, timestamps, or raw modality values."
+}

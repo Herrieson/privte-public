@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/mdu-risktext-record.schema.json",
+  "title": "MDU-RiskText participant-level record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "sample_id",
+    "split",
+    "target_label",
+    "llm_evidence_package",
+    "text_evidence"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "sample_id": {"type": "string"},
+    "split": {"enum": ["train", "validation", "test"]},
+    "target_label": {
+      "type": "object",
+      "required": ["risk_level"],
+      "properties": {
+        "risk_level": {
+          "enum": [
+            "no_observed_risk",
+            "mild_risk",
+            "moderate_risk",
+            "high_risk",
+            "insufficient_evidence"
+          ]
+        },
+        "risk_label_counts": {"type": "object"}
+      }
+    },
+    "llm_evidence_package": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "observation_scope",
+        "ordered_evidence_ledger",
+        "transition_candidates",
+        "episode_summary",
+        "evidence_balance",
+        "reliability_note"
+      ]
+    },
+    "text_evidence": {
+      "type": "string",
+      "description": "JSON serialization of the model-facing evidence package"
+    }
+  },
+  "additionalProperties": true
+}
