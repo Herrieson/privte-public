@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use MDU-RiskText or MDU-RiskBench, please cite this dataset and the PriVTE paper."
+title: "MDU-RiskText and MDU-RiskBench"
+type: dataset
+authors:
+  - name: "PriVTE Authors"
+version: "1.0.0"
+date-released: "2026-07-28"
+repository-code: "https://github.com/Herrieson/privte-public"

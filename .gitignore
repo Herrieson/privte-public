@@ -15,10 +15,6 @@ outputs/
 data/controlled/
 data/downloads/
 
-# Standalone Hugging Face dataset bundle; publish it to the dataset Hub,
-# not to this GitHub code repository.
-huggingface_release/
-
 # Sensitive or identifying media and source modalities must never be committed.
 *.mp4
 *.mov

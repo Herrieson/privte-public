@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import gzip
 import re
 import subprocess
 import sys
@@ -52,6 +53,8 @@ TEXT_SUFFIXES = {
     ".yaml",
     ".yml",
 }
+
+COMPRESSED_JSONL_SUFFIX = ".jsonl.gz"
 
 SECRET_PATTERNS = {
     "openai_style_secret": re.compile(r"\bsk-[A-Za-z0-9_-]{12,}\b"),
@@ -106,6 +109,37 @@ def main() -> int:
             violations.append(
                 f"file exceeds {MAX_FILE_BYTES} bytes: {rel} ({path.stat().st_size})"
             )
+        if path.name.endswith(COMPRESSED_JSONL_SUFFIX):
+            try:
+                with gzip.open(path, "rt", encoding="utf-8") as handle:
+                    text = handle.read()
+            except (OSError, UnicodeDecodeError) as exc:
+                violations.append(f"invalid compressed JSONL {rel}: {exc}")
+                continue
+            for line_number, line in enumerate(text.splitlines(), 1):
+                if not line.strip():
+                    continue
+                try:
+                    json.loads(line)
+                except json.JSONDecodeError as exc:
+                    violations.append(
+                        f"invalid JSON in {rel}:{line_number}: {exc.msg}"
+                    )
+                    break
+            for name, pattern in SECRET_PATTERNS.items():
+                if match := pattern.search(text):
+                    violations.append(f"{name} in {rel}: {match.group(0)[:40]}")
+            for name, pattern in PATH_PATTERNS.items():
+                if match := pattern.search(text):
+                    violations.append(f"{name} in {rel}: {match.group(0)}")
+            for name, pattern in SENSITIVE_NAME_PATTERNS.items():
+                if match := pattern.search(text):
+                    violations.append(f"{name} in {rel}: {match.group(0)}")
+            if match := re.search(r"evidence_internal_[A-Za-z0-9_-]+", text):
+                violations.append(f"internal evidence ID in {rel}: {match.group(0)}")
+            if match := re.search(r"\binternal_[A-Za-z0-9_-]+\b", text):
+                violations.append(f"internal participant ID in {rel}: {match.group(0)}")
+            continue
         if suffix in ALLOWED_BINARY_SUFFIXES:
             content = path.read_bytes()
             for name, pattern in BINARY_PATH_PATTERNS.items():
@@ -152,6 +186,21 @@ def main() -> int:
         )
         if completed.returncode:
             violations.append("strict evidence privacy audit failed")
+
+    dataset_verifier = ROOT / "dataset_release/scripts/verify_release.py"
+    if dataset_verifier.exists():
+        completed = subprocess.run(
+            [sys.executable, str(dataset_verifier)],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        if completed.returncode:
+            violations.append(
+                "dataset release verification failed: "
+                + completed.stderr.strip()[:500]
+            )
 
     report = {
         "schema_version": "privte_github_release_audit.v1",

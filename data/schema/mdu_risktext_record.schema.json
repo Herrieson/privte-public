@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.com/mdu-risktext-record.schema.json",
+  "$id": "https://github.com/Herrieson/privte-public/blob/main/data/schema/mdu_risktext_record.schema.json",
   "title": "MDU-RiskText participant-level record",
   "type": "object",
   "required": [

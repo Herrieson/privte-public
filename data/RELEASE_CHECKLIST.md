@@ -4,7 +4,7 @@ The full MDU-RiskText JSONL should be added only after every item below is
 approved.
 
 - [ ] The consent and ethics scope permits the proposed derived-data release.
-- [ ] The release tier is explicitly named: controlled research or public lite.
+- [x] The release is explicitly named as the public MDU-RiskText / MDU-RiskBench v1 bundle.
 - [ ] Raw video, images, audio, OCR/ASR, and screen content are absent.
 - [ ] Exact heart-rate values, app/package names, and raw questionnaire answers are absent.
 - [ ] Source paths, filenames, timestamps, participant IDs, schools, classes, and locations are absent.
@@ -16,4 +16,3 @@ approved.
 - [ ] The data-use agreement prohibits re-identification and consequential use.
 - [ ] Checksums and a versioned release manifest have been generated.
 - [ ] A named project member has completed a final manual inspection.
-

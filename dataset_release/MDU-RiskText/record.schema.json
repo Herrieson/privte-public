@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MDU-RiskText participant record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "sample_id",
+    "split",
+    "target_label",
+    "benchmark_setting",
+    "llm_evidence_package",
+    "text_evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "mdu_risktext.participant_record.v1"
+    },
+    "sample_id": {
+      "type": "string",
+      "pattern": "^MDURT_[0-9]{6}$"
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "benchmark_setting": {
+      "enum": [
+        "video_only",
+        "non_video_only",
+        "all_filtered_text"
+      ]
+    },
+    "target_label": {
+      "type": "object",
+      "required": [
+        "risk_level",
+        "available"
+      ],
+      "properties": {
+        "risk_level": {
+          "enum": [
+            "no_observed_risk",
+            "mild_risk",
+            "moderate_risk",
+            "high_risk"
+          ]
+        }
+      }
+    },
+    "llm_evidence_package": {
+      "type": "object"
+    },
+    "text_evidence": {
+      "type": "string"
+    }
+  }
+}

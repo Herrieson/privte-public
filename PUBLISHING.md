@@ -1,7 +1,7 @@
 # GitHub Publishing Checklist
 
-The `github_release` directory is designed to become a standalone public
-repository. Run the following commands from inside this directory.
+This repository contains the public code, results, MDU-RiskText, and
+MDU-RiskBench release. Run the following commands from the repository root.
 
 ## 1. Replace public placeholders
 
@@ -9,7 +9,6 @@ Update these values after the venue's anonymity policy permits disclosure:
 
 - `Anonymous Authors` in `CITATION.cff`;
 - `https://example.com/privte-code` in `CITATION.cff`;
-- `https://example.com/mdu-risktext` in the repository and dataset READMEs;
 - the example endpoint URLs in `.env.example`, if stable public provider
   documentation should be linked.
 
@@ -34,21 +33,17 @@ git ls-files
 git count-objects -vH
 ```
 
-Confirm that the commit contains no raw or participant-level data, local
-manifests, prompts, generations, credentials, model weights, symlinks, or
-spreadsheet exports.
+Confirm that `dataset_release/` contains the intended 850-participant textual
+release and that no raw media, internal identity mapping, local manifest,
+participant-level model generation, credential, model weight, symlink, or
+spreadsheet export is present.
 
 ## 4. Create the standalone repository
 
-Only do this after copying `github_release` outside the private working tree,
-or after confirming that a nested Git repository is desired:
-
 ```bash
-git init -b main
 git add .
 git diff --cached --check
-git commit -m "Initial PriVTE public research release"
-git remote add origin https://github.com/ORG/REPOSITORY.git
+git commit -m "Release MDU-RiskText and MDU-RiskBench"
 git push -u origin main
 ```
 

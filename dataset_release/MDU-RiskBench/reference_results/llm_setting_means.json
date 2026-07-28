@@ -1,0 +1,44 @@
+[
+  {
+    "setting": "video_only",
+    "models": 4,
+    "participants_per_model": 850,
+    "accuracy": 0.2294,
+    "macro_f1": 0.1254,
+    "ordinal_mae": 0.9588,
+    "qwk": 0.0117,
+    "within_one": 0.7976,
+    "severe_error": 0.2024,
+    "elevated_recall": 0.0,
+    "abstention": 0.1485,
+    "coverage": 0.8515
+  },
+  {
+    "setting": "non_video_only",
+    "models": 4,
+    "participants_per_model": 850,
+    "accuracy": 0.4879,
+    "macro_f1": 0.3355,
+    "ordinal_mae": 0.5674,
+    "qwk": 0.3438,
+    "within_one": 0.9415,
+    "severe_error": 0.0585,
+    "elevated_recall": 0.6589,
+    "abstention": 0.0065,
+    "coverage": 0.9935
+  },
+  {
+    "setting": "all_privacy_filtered_text",
+    "models": 4,
+    "participants_per_model": 850,
+    "accuracy": 0.513,
+    "macro_f1": 0.3392,
+    "ordinal_mae": 0.5241,
+    "qwk": 0.3521,
+    "within_one": 0.9598,
+    "severe_error": 0.0402,
+    "elevated_recall": 0.4466,
+    "abstention": 0.0062,
+    "coverage": 0.9938
+  }
+]

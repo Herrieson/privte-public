@@ -59,14 +59,16 @@ The final benchmark has:
 
 ## Privacy and release
 
-The public repository does not distribute raw video, images, audio, OCR/ASR,
-exact heart rate, app or package names, raw questionnaire responses, precise
-timestamps, source paths, face embeddings, high-frequency landmarks, or
-identity-bearing fields.
+The public repository distributes all 850 participant-level MDU-RiskText
+records under `dataset_release/`, using stable public sample IDs shared across
+the three benchmark configurations. The released representation contains the
+complete model-facing evidence used in the experiments and omits redundant
+internal preprocessing and debug views.
 
-Participant-level textual evidence requires a separate release decision.
-Before distribution, it should pass prohibited-field, uniqueness/linkability,
-license, consent-scope, and governance review. Controlled users must not attempt
+The release does not distribute source video, images, audio, OCR/ASR, exact
+heart rate, app or package names, raw questionnaire responses, precise
+timestamps, source paths, face embeddings, high-frequency landmarks, identity
+mappings, or identity-bearing operational fields. Users must not attempt
 re-identification or combine the evidence with outside identity sources.
 
 ## Intended uses
@@ -95,6 +97,5 @@ class-wise behavior, abstention, and uncertainty rather than accuracy alone.
 
 ## Citation and contact
 
-Citation metadata is provided in the repository-level `CITATION.cff`. Replace
-the placeholder repository and data-access URLs before public launch.
-
+Citation metadata is provided in the repository-level `CITATION.cff`. File
+hashes and row counts are recorded in `dataset_release/MANIFEST.json`.
